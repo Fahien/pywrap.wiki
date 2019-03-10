@@ -2,7 +2,7 @@ Generating [Python bindings for C++](https://docs.python.org/2.7/extending/exten
 
 We can annotate the elements we want to *wrap* using a custom string:
 ```cpp
-__attribute__((annotate("custom")))
+__attribute__( ( annotate( "custom" ) ) )
 ```
 
 Let us consider a simple source file:
@@ -11,7 +11,7 @@ Let us consider a simple source file:
 #ifndef CUSTOM_ATTRIBUTE_H_
 #define CUSTOM_ATTRIBUTE_H_
 
-#define custom __attribute__((annotate("custom")))
+#define custom __attribute__( ( annotate( "custom" ) ) )
 
 namespace cus
 {
@@ -45,7 +45,7 @@ Using clang-query you can prototype a match string:
 ```sh
 $ clang-query custom-attribute.h -- -Xclang -ast-dump -fsyntax-only -x c++
 
-clang-query> match decl(hasAttr("attr::Annotate"))
+clang-query> match decl( hasAttr( "attr::Annotate" ) )
 
 Match #1:
 
@@ -104,7 +104,7 @@ Then an init function for the module needs to be defined:
 ```cpp
 PyMODINIT_FUNC init_cus()
 {
-	Py_InitModule("cus", cus_methods);
+	Py_InitModule( "cus", cus_methods );
 }
 ```
 
